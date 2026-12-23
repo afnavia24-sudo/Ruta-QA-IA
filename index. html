@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruta de aprendizaje QA en la era de la IA</title>
+<meta name="claude:search" content="Ruta de aprendizaje interactiva en español para QA con inteligencia artificial. Permite marcar habilidades por etapa y ver el progreso. Es un roadmap de testing, automatización, evaluación de LLM y certificaciones.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#17193b;--soft:#555a7d;--line:#c9cee3;--acc:#4b3fd6;--ok:#12805c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;--ok:#4fd6a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;--ok:#4fd6a4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:32px 18px 56px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.4rem}
+p{margin:.5em 0;color:var(--soft)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:12px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+progress{width:100%;height:10px;accent-color:var(--ok)}
+ol{list-style:none;margin:16px 0;padding:0;counter-reset:e}
+ol>li{counter-increment:e;position:relative;padding:0 0 22px 50px}
+ol>li::before{content:counter(e);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--acc);color:var(--acc);font-weight:600;background:var(--bg)}
+ol>li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+ol>li:last-child::after{display:none}
+ol>li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--bg)}
+ol>li.done::after{background:var(--ok)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+label{display:flex;gap:10px;padding:7px 0;cursor:pointer}
+input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:var(--ok)}
+.reto{border-top:1px dashed var(--line);margin:10px 0 0;padding-top:10px}
+.reto b{color:var(--ink)}
+a{color:var(--acc)}
+.yt{margin:8px 0 0;padding-left:18px}
+button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Ruta QA en la era de la IA</h1>
+<p>Probar software <strong>con</strong> IA y probar software <strong>que tiene</strong> IA. Marca lo que ya dominas. Los tiempos son orientativos, con unas 8 a 10 horas por semana.</p>
+<div class="bar"><span id="txt" aria-live="polite"></span><progress id="pg" value="0" max="1" aria-label="Progreso total"></progress></div>
+<ol id="ruta"></ol>
+<h2>Certificaciones ISTQB, si las necesitas</h2>
+<div class="box">
+<p><b>CTFL:</b> la base, y requisito para las otras dos.</p>
+<p><b>CT-GenAI:</b> usar IA generativa para probar.</p>
+<p><b>CT-AI v2.0:</b> probar sistemas basados en IA.</p>
+</div>
+<h2 style="margin-top:28px">Reglas de oro</h2>
+<div class="box">
+<p>La IA propone, tú verificas. Una prueba en verde que no comprueba nada es peor que no tenerla.</p>
+<p>No pegues datos de clientes ni secretos en herramientas no autorizadas.</p>
+<p>Un portafolio en GitHub demuestra más que una lista de herramientas.</p>
+</div>
+<p><button id="reset">Reiniciar progreso</button></p>
+</main>
+<script>
+const E=[
+['Fundamentos de calidad','Mes 1',['Diseño de casos: particiones, valores límite, tablas de decisión','Pruebas exploratorias y basadas en riesgo','Reportes de bugs claros y ciclo ágil'],'un plan de pruebas y 5 bugs bien documentados de una app pública.'],
+['Base técnica','Meses 2 y 3',['TypeScript o Python','Git y pull requests','HTTP, APIs con Postman y consultas SQL'],'una colección de pruebas de API que valide datos y errores.'],
+['Automatización y CI/CD','Meses 3 a 5',['Playwright para web (UI y API)','Pipelines con GitHub Actions','Datos de prueba, reportes y control de pruebas inestables'],'una suite que corra sola en cada pull request.'],
+['IA como copiloto de QA','Mes 6',['Prompts con contexto, ejemplos y criterios de aceptación','Generar casos y datos sintéticos, y revisarlos con criterio','Asistentes de código: GitHub Copilot, Claude Code o Cursor'],'compara tus casos con los de la IA y anota qué omitió o inventó.'],
+['Testing con agentes','Mes 7',['Playwright MCP: un agente que controla el navegador','Playwright Test Agents: planner, generator y healer','Revisar selectores y aserciones antes de aceptar un arreglo'],'deja que un agente cree pruebas de un flujo y audítalas.'],
+['Probar productos con IA','Meses 8 y 9',['Evals con promptfoo o DeepEval, y métricas RAG con Ragas','Alucinaciones, sesgos y respuestas no deterministas','Seguridad: OWASP Top 10 para LLM e inyección de prompts'],'un set de 30 casos para evaluar un chatbot, con umbrales de aprobación.'],
+['Estrategia de calidad','Mes 10 en adelante',['Rendimiento (k6) y observabilidad','Métricas de calidad, costo y latencia de funciones con IA','Decidir qué automatizar y cuándo se requiere juicio humano'],'una estrategia de calidad de una página para un producto real.']];
+const Y='https://www.youtube.com/watch?v=',Q='https://www.youtube.com/results?search_query=';
+const V=[
+[['Buscar: curso ISTQB CTFL v4 en español',Q+'curso+ISTQB+CTFL+v4+español']],
+[['API testing con Postman, freeCodeCamp (inglés)','https://youtu.be/zp5Jh2FIpF0'],['Buscar: Git y TypeScript en español',Q+'curso+git+y+typescript+español']],
+[['Playwright con TypeScript, parte 1 (inglés)',Y+'788GvvcfwTY'],['Playwright en CI con GitHub Actions (inglés)',Y+'D44k45N6S58'],['Tutorial de Playwright de cero a CI (inglés)',Y+'-PtTgliBgvE']],
+[['Buscar: IA generativa para testers',Q+'IA+generativa+para+QA+casos+de+prueba']],
+[['Videos de MCP y agentes, página oficial de Playwright (inglés)','https://playwright.dev/community/mcp-videos']],
+[['Curso de evaluación LLM con Promptfoo, La Hora Maker (español)',Y+'nGaHoH9HHu0'],['Evals en Discord, charla (inglés)',Y+'OrtBEBLMXdM']],
+[['Canal oficial de k6 (inglés)','https://www.youtube.com/@k6io'],['De Postman a k6 (inglés)',Y+'Be66Db4wHLA']]];
+const K='ruta-qa-ia';let s={};
+try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const ol=document.getElementById('ruta');
+ol.innerHTML=E.map((e,i)=>`<li><h2>${e[0]}</h2><p>${e[1]}</p><div class="box">${e[2].map((t,j)=>`<label><input type="checkbox" data-k="${i}-${j}">${t}</label>`).join('')}<p class="reto"><b>Reto:</b> ${e[3]}</p><ul class="yt">${V[i].map(v=>`<li><a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a></li>`).join('')}</ul></div></li>`).join('');
+const C=[...ol.querySelectorAll('input')];
+function paint(){const n=C.filter(c=>c.checked).length;pg.value=n/C.length;txt.textContent=`${n} de ${C.length} habilidades`;[...ol.children].forEach(li=>li.classList.toggle('done',[...li.querySelectorAll('input')].every(c=>c.checked)))}
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+C.forEach(c=>{c.checked=!!s[c.dataset.k];c.onchange=()=>{s[c.dataset.k]=c.checked;save();paint()}});
+reset.onclick=()=>{s={};save();C.forEach(c=>c.checked=false);paint()};
+paint();
+</script>
+</body>
+</html>

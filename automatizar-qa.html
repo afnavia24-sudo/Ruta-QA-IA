@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatizar no es probarlo todo | Andrés Navia</title>
+<meta name="description" content="Cómo priorizar la automatización de pruebas para proteger el flujo crítico y dar velocidad al equipo.">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#17193b;--soft:#555a7d;--line:#c9cee3;--acc:#4b3fd6;--accent-soft:#ddd9ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;--accent-soft:#35305f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 18px 56px}.site-nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:58px}.site-nav a{color:var(--acc);text-decoration:none}.site-nav a[aria-current="page"]{font-weight:800;border-bottom:2px solid var(--acc)}
+.eyebrow{color:var(--acc);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:.2em 0}.dek{font-size:1.18rem;color:var(--soft);max-width:650px}h2{margin-top:42px;line-height:1.15}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}.box strong{color:var(--ink)}p{color:var(--soft)}.key{border-left:4px solid var(--acc);padding-left:18px;font-size:1.12rem}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:800;text-decoration:none}footer{text-align:center;margin-top:44px;color:var(--soft)}
+</style>
+</head>
+<body><main>
+<nav class="site-nav" aria-label="Navegación principal"><a href="index.html">Presentación</a><a href="blog.html" aria-current="page">Blog</a><a href="ruta.html">Ruta</a></nav>
+<p class="eyebrow">Automatización · 6 min</p>
+<h1>Automatizar no es probarlo todo</h1>
+<p class="dek">La automatización gana fuerza cuando protege una decisión importante, no cuando convierte una lista de casos en un volumen imposible de mantener.</p>
+<h2>Empieza por el flujo que duele</h2>
+<p>Antes de elegir herramientas, pregunta qué falla le cuesta más al equipo: pérdida de dinero, bloqueo de clientes, retrasos en entregas o pérdida de confianza. Si un flujo es frecuente y crítico, merece una prueba que pueda repetirse con rapidez.</p>
+<div class="box"><strong>Priorizo cuando:</strong> el flujo es frecuente, el cambio impacta varios módulos o su falla tiene consecuencias visibles para el usuario.</div>
+<h2>Usa un marco simple</h2>
+<p>Para cada caso, compara el riesgo si falla, la frecuencia con que se ejecuta y el costo de mantener su prueba. Un caso con alto riesgo, uso frecuente y resultado estable suele ser mejor candidato que una pantalla con cambios constantes.</p>
+<div class="box"><strong>Buena candidata:</strong> inicio de sesión, compra, cambio de dirección, creación de una cuenta o cálculo de precio.</div>
+<div class="box"><strong>Mal inicio:</strong> automatizar primero interfaces visuales frágiles sin acordar qué comportamiento debe protegerse.</div>
+<h2>Automatiza capas, no solo clics</h2>
+<p>Cuando la lógica ya puede comprobarse por API o por datos, una interfaz no tiene que repetir todas las condiciones. Divide el trabajo: datos preparados cerca del límite, API estable y una cantidad pequeña de pruebas que confirmen el recorrido principal desde la pantalla.</p>
+<p class="key"><strong>La meta no es tener muchas pruebas verdes.</strong> La meta es tener señales rápidas y confiables sobre aquello que el equipo necesita proteger.</p>
+<h2>Deja espacio para el juicio</h2>
+<p>Usa la automatización para ampliar la cobertura repetible, pero conserva la exploración para descubrir comportamientos inesperados. Cuando una prueba falla, vuelve a preguntar si detectó un defecto real o si solo representa una fragilidad del script.</p>
+<p>El primer resultado útil no tiene que ser una suite enorme. Puede ser una sola ruta crítica que hoy le cuesta horas al equipo y que vuelve a pasar siempre que cambia el producto.</p>
+<a class="btn" href="blog.html">Volver al blog</a>
+<footer>Creado por <strong>Afnavia</strong></footer>
+</main></body>
+</html>

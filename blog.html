@@ -4,29 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blog | Andrés Navia</title>
-<meta name="claude:search" content="Blog de Andrés Navia con artículos sobre calidad de software e inteligencia artificial.">
+<meta name="description" content="Ideas prácticas sobre calidad de software, automatización e inteligencia artificial para equipos de QA.">
 <style>
-:root{--bg:#eef1f8;--card:#fff;--ink:#17193b;--soft:#555a7d;--line:#c9cee3;--acc:#4b3fd6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#eef1f8;--card:#fff;--ink:#17193b;--soft:#555a7d;--line:#c9cee3;--acc:#4b3fd6;--accent-soft:#ddd9ff;--ok:#12805c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;--accent-soft:#35305f;--ok:#4fd6a4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;--accent-soft:#35305f;--ok:#4fd6a4;color-scheme:dark}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:40px 18px}
-h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:.2em 0}
-h2{margin:40px 0 8px} h3{margin:0} p{color:var(--soft);margin:.4em 0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+main{width:min(1120px,calc(100% - 36px));margin:auto;padding:32px 0 56px}
 a{color:var(--acc)}
-.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px;margin:8px 8px 0 0}
+.site-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:58px}
+.site-nav a{text-decoration:none}.site-nav a[aria-current="page"]{font-weight:800;border-bottom:2px solid var(--acc)}
+.eyebrow{color:var(--acc);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{line-height:1.1;margin:0} h1{max-width:760px;font-size:clamp(2.5rem,8vw,5.4rem);letter-spacing:-.055em}
+.intro{max-width:630px;font-size:1.12rem;color:var(--soft);margin:18px 0 38px}
+.featured{display:grid;grid-template-columns:1.15fr .85fr;min-height:390px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.featured-copy{padding:44px}.featured-copy h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.035em;margin:12px 0 16px}
+.featured-copy p{color:var(--soft);max-width:560px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:.82rem;margin-top:24px}
+.tag{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--acc);font-size:.75rem;font-weight:800}
+.featured-art{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--acc),#725bd7 58%,#a7a0ef)}
+.featured-art::before,.featured-art::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.5);border-radius:50%}
+.featured-art::before{width:260px;height:260px}.featured-art::after{width:170px;height:170px}
+.orbit{position:relative;width:92px;height:92px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.12)}
+.orbit::before,.orbit::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.8)}
+.orbit::before{left:-24px;top:36px}.orbit::after{right:-24px;top:36px}
+.read-link{display:inline-block;margin-top:22px;color:var(--acc);font-weight:800;text-decoration:none}.read-link::after{content:" →"}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:52px 0 18px}.section-head h2{font-size:1.8rem}
+.articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.article-card{display:flex;flex-direction:column;min-height:280px;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);transition:.18s ease}
+.article-card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card-art{height:120px;margin:-26px -26px 22px;border-radius:17px 17px 0 0;display:grid;place-items:center;font-size:2.2rem}
+.card-art.purple{background:linear-gradient(135deg,#dcd7ff,#aaa0ef)}.card-art.green{background:linear-gradient(135deg,#d7eee6,#74c9a9)}.card-art.orange{background:linear-gradient(135deg,#f6dfd1,#e7a579)}
+.article-card h3{font-size:1.28rem;margin:10px 0}.article-card p{color:var(--soft);margin:0 0 16px}
+.article-card .read-link{margin-top:auto}
+.newsletter{margin-top:28px;padding:28px;border:1px solid var(--line);border-radius:18px;text-align:center;background:var(--card)}.newsletter p{color:var(--soft);margin:8px auto 16px;max-width:540px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:800;text-decoration:none}
+footer{text-align:center;margin-top:44px;color:var(--soft)}
+@media(max-width:800px){.featured{grid-template-columns:1fr}.featured-art{min-height:220px;order:-1}.articles{grid-template-columns:1fr}.article-card{min-height:250px}.section-head{align-items:start}.site-nav{margin-bottom:38px}}
 </style>
 </head>
 <body>
 <main>
-<nav style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px"><a href="index.html">Presentación</a><a href="blog.html" aria-current="page" style="font-weight:800">Blog</a><a href="ruta.html">Ruta</a></nav>
-<h1>Blog</h1>
-<p>Lo que voy aprendiendo sobre calidad de software.</p>
-<div class="box"><h3><a href="ia-en-qa.html">La IA, para algo más que preguntar</a></h3><p>Cuatro formas de ponerla a trabajar contigo en QA.</p></div>
-<p style="text-align:center;margin-top:36px">Creado por <strong>Afnavia</strong></p>
+<nav class="site-nav" aria-label="Navegación principal"><a href="index.html">Presentación</a><a href="blog.html" aria-current="page">Blog</a><a href="ruta.html">Ruta</a></nav>
+<p class="eyebrow">Notas de campo</p>
+<h1>Ideas para que la calidad llegue antes</h1>
+<p class="intro">Experiencias prácticas sobre QA, automatización e inteligencia artificial: qué probar, qué automatizar y dónde sigue siendo indispensable el criterio humano.</p>
+<article class="featured">
+<div class="featured-copy">
+<span class="tag">Inteligencia artificial</span>
+<h2>La IA, para algo más que preguntar</h2>
+<p>Cuatro usos concretos para revisar requisitos, preparar borradores de casos, explorar una aplicación y sugerir regresiones sin delegarle el juicio a la herramienta.</p>
+<div class="meta"><span>Lectura de 5 min</span><span>•</span><span>QA + IA</span></div>
+<a class="read-link" href="ia-en-qa.html">Leer artículo</a>
+</div>
+<div class="featured-art" aria-label="Ilustración abstracta de inteligencia artificial"><div class="orbit"></div></div>
+</article>
+<div class="section-head"><h2>Lo más reciente</h2><span class="eyebrow">Práctica y criterio</span></div>
+<section class="articles" aria-label="Lista de artículos">
+<a class="article-card" href="ia-en-qa.html"><div class="card-art purple" aria-hidden="true">✦</div><span class="tag">IA aplicada</span><h3>Cuatro tareas que sí puedes delegarle a la IA</h3><p>Dónde ayuda, dónde debes revisar y dónde conviene detenerse.</p><span class="read-link">Leer</span></a>
+<a class="article-card" href="automatizar-qa.html"><div class="card-art green" aria-hidden="true">⌁</div><span class="tag">Automatización</span><h3>Automatizar no es probarlo todo</h3><p>Una forma sencilla de priorizar casos que aporten velocidad y protección real.</p><span class="read-link">Leer</span></a>
+<a class="article-card" href="pruebas-tardias.html"><div class="card-art orange" aria-hidden="true">◷</div><span class="tag">Procesos</span><h3>Por qué probar tarde siempre parece urgente</h3><p>Cómo mover decisiones de calidad hacia antes sin convertir QA en un cuello de botella.</p><span class="read-link">Leer</span></a>
+</section>
+<section class="newsletter"><h2>¿Conversamos sobre tu situación?</h2><p>Si tu equipo está pensando cómo organizar QA, automatizar o incorporar IA, puedo ayudarte a ordenar el siguiente paso.</p><a class="btn" href="index.html#contacto">Hablemos</a></section>
+<footer>Creado por <strong>Afnavia</strong></footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La IA, para algo más que preguntar</title>
+<meta name="claude:search" content="Artículo sobre cómo usar la inteligencia artificial en QA para leer requisitos, preparar casos, navegar la aplicación y sugerir regresiones.">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#17193b;--soft:#555a7d;--line:#c9cee3;--acc:#4b3fd6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12132b;--card:#1c1e3d;--ink:#eceefc;--soft:#adb2d6;--line:#353966;--acc:#a49cff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 18px}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:.2em 0}
+h2{margin:40px 0 8px} h3{margin:0} p{color:var(--soft);margin:.4em 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+a{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px;padding:10px 18px;margin:8px 8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<nav style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px"><a href="index.html">Presentación</a><a href="blog.html" aria-current="page" style="font-weight:800">Blog</a><a href="ruta.html">Ruta</a></nav>
+<h1>La IA, para algo más que preguntar</h1>
+<p>En QA puedes pasar de hacerle preguntas a ponerla a trabajar contigo.</p>
+<div class="box"><h3>🔍 Leer requisitos</h3><p><strong>El problema:</strong> Los vacíos aparecen cuando ya se está desarrollando.</p><p><strong>Cómo ayuda:</strong> Pídele que señale ambigüedades y preguntas pendientes.</p><p><strong>Qué reviso:</strong> Que no invente reglas de negocio.</p></div>
+<div class="box"><h3>📝 Preparar casos</h3><p><strong>El problema:</strong> Redactar desde cero quita mucho tiempo.</p><p><strong>Cómo ayuda:</strong> Que arme un borrador en Gherkin a partir de los criterios.</p><p><strong>Qué reviso:</strong> Casos repetidos, faltantes o resultados inventados.</p></div>
+<div class="box"><h3>🌐 Navegar tu aplicación</h3><p><strong>El problema:</strong> Explorar y escribir pruebas a mano es lento.</p><p><strong>Cómo ayuda:</strong> Con Playwright MCP puede recorrerla y proponer pruebas, en un ambiente de pruebas.</p><p><strong>Qué reviso:</strong> Que las aserciones comprueben lo importante.</p></div>
+<div class="box"><h3>🎯 Sugerir regresiones</h3><p><strong>El problema:</strong> No siempre es claro qué afectó un cambio.</p><p><strong>Cómo ayuda:</strong> Que revise los cambios en Git y proponga qué módulos probar.</p><p><strong>Qué reviso:</strong> Dependencias que no se ven en el código que cambió.</p></div>
+<p><strong>Yo dejo que me quite trabajo pesado, pero antes de decir “está listo”, lo reviso yo.</strong></p>
+<p>Empieza con una sola tarea que hoy te quite tiempo. No compartas datos ni código en herramientas que tu empresa no haya autorizado.</p>
+<a class="btn" href="index.html#contacto">Hablemos</a>
+<p style="text-align:center;margin-top:36px">Creado por <strong>Afnavia</strong></p>
+</main>
+</body>
+</html>
